@@ -43,7 +43,10 @@ CANDIDATES = [
     '/System/Library/Fonts/Avenir Next.ttc',
     '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
 ]
-OUT = 'assets/og-blastoff-2026-v2.png'
+# v3 is the post-event card (v2, the pre-event one, stays in place for links
+# that cached it). A new filename rather than an overwrite, so chat apps and
+# crawlers that cached v2 fetch the new artwork instead of their old copy.
+OUT = 'assets/og-blastoff-2026-v3.png'
 
 
 def load(size):
@@ -86,10 +89,11 @@ assert first_baseline >= mark_y + mark_h + clear, 'clear space violated below th
 # two colours in the mark at once. Nothing here is set in Icy Aqua: the Colour
 # Usage page only ever shows it as a ground, never as a foreground on Black.
 centre(draw, 'to new horizons!', load(34), first_baseline, LIME)
-centre(draw, 'FRIDAY 14 AUGUST 2026  ·  4PM–9PM', load(40), 414, CREAM)
-centre(draw, 'Suntec Singapore Convention & Exhibition Centre  ·  Free admission',
+# Post-event wording; the figures are the organisers' confirmed final ones.
+centre(draw, 'THANK YOU FOR JOINING US!', load(40), 414, CREAM)
+centre(draw, 'Friday 14 August 2026  ·  Suntec Singapore Convention & Exhibition Centre',
        load(25), 478, CREAM)
-centre(draw, '20+ corporate partners  ·  400+ attendees', load(25), 518, LIME)
+centre(draw, '300+ attendees  ·  20+ partners  ·  40 societies', load(25), 518, LIME)
 
 band = 18
 for i, colour in enumerate(STRIPES):

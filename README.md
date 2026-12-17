@@ -1,9 +1,17 @@
 # BlastOFF! 2026
 
-The landing page for BlastOFF! 2026, the United Kingdom Singapore Student
+The site for BlastOFF! 2026, the United Kingdom Singapore Student
 Council's (UKSSC) career fair. The whole site is one self-contained Web
 Component — markup, styles, carousels, accordion — in `blastoff-element.js`,
 mounted by `index.html`.
+
+**The event took place on Friday 14 August 2026, and the page is now a
+post-event thank-you and recap**: a thank-you in place of the ticket buttons,
+a "How it went" section and gallery of the event photography, the
+Guest-of-Honour section in the past tense, a thank-you to the partners, and the
+final figures (300+ attendees, 20+ partners, 40 societies). The countdown,
+calendar file, directions and FAQs were removed. The pre-event page is in git
+history, in the commit before that change.
 
 ```
 blastoff-element.js   ← the whole site. Tag name: <ukssc-blastoff>
@@ -42,9 +50,14 @@ so browsers don't serve a cached copy.
 ## Where the content lives
 
 Everything editable is a constant near the top of `blastoff-element.js`:
-`CONFIG` (tickets URL, asset paths, contact email), `UKSSC` (outbound links),
-`EVENT` (date, time, venue), `STATS`, `ABOUT`, `LEGACY`, `GALLERY`, `PARTNERS`,
-`PROFILES` and `FAQS`.
+`CONFIG` (asset paths, contact email), `UKSSC` (outbound links), `EVENT` (date,
+time, venue, the thank-you line), `STATS` (the final figures), `DOINGS`,
+`EVENT_FLOW`, `GOH`, `RECAP`, `LEGACY`, `GALLERY`, `PARTNERS` and `PROFILES`.
+
+The recap photos are `assets/photos/recap-*-1600.jpg` / `-900.jpg`, resized
+from the committee's "BlastOff! 2026" event photography (EXIF orientation
+applied, metadata stripped). `GALLERY` items take an optional `pos`
+(object-position) to aim the crop in the narrow frames.
 
 ## Partners and logos
 
@@ -147,7 +160,5 @@ to denied. There is no consent banner yet; the comment in `index.html` shows the
 
 - **Logo provenance** — replace the online-sourced marks above with brand-pack
   artwork, starting with EDB (gold tier).
-- **FAQ copy** — written by us from the event details; confirm with the
-  committee.
 - **Translucent colours** need brand sign-off: the deck publishes solid
   swatches only, so every translucent value is a derivation.

@@ -1,5 +1,5 @@
 /* =============================================================================
- * <ukssc-blastoff-draft> — BlastOff! 2026
+ * <ukssc-blastoff-draft> — BlastOFF! 2026
  * -----------------------------------------------------------------------------
  * Separate from the live blastoff-element.js so neither can affect the other.
  * Lives at /draft-1/ and reads its artwork from ../assets/.
@@ -43,15 +43,17 @@
 
   /* ---------------------------------------------------------------- config */
 
+  /* POST-EVENT. BlastOFF! 2026 took place on 14 August 2026, so the page is now
+   * a thank-you and recap: the ticket buttons, countdown, calendar file,
+   * directions and FAQs are gone, and the copy is in the past tense. The
+   * pre-event build is in git history (the commit before this change). */
   const CONFIG = {
-    ticketsUrl: 'https://www.eventbrite.sg/e/blastoff-2026-to-new-horizons-tickets-1995329425023',
     heroImage: asset('./assets/blastoff-wordmark.png'),
-    gohImage: asset('./assets/jeffrey-siow-goh.jpg'),
     crestImage: asset('./assets/ukssc-crest.png'),
     logoBase: asset('./assets/logos/'),
     photoBase: asset('./assets/photos/'),
     // The production domain. Only used where a URL has to be absolute and
-    // cannot be derived from the page — the share sheet and the .ics file.
+    // cannot be derived from the page — the share sheet.
     // Everything else (artwork, og:image in the structured data) resolves from
     // the script's own location, so it follows the site wherever it is hosted.
     pageUrl: 'https://blastoff2026.com/',
@@ -83,13 +85,16 @@
   };
 
   const EVENT = {
-    name: 'BlastOff! 2026',
+    name: 'BlastOFF! 2026',
     tagline: 'to new horizons!',
     // Copywriting doc, ABOUT: "the premier career fair connecting Singaporean
     // talent worldwide with top careers in Singapore".
     proposition: 'The career fair connecting Singaporean talent worldwide with top careers in Singapore',
-    pitch: 'Explore global pathways, meet our 20+ partners, and take your ' +
-           'career aspirations to new horizons.',
+    // The thank-you that replaced the ticket call to action at the top.
+    thanks: 'Thank you for blasting off with us!',
+    thanksNote: 'To everyone who came along, our 20+ partners, our partner ' +
+                'societies, and the volunteers and committee who made it ' +
+                'happen: thank you.',
     dateLabel: 'Friday, 14 August 2026',
     dateShort: 'Fri 14 Aug 2026',
     timeLabel: '4pm – 9pm',
@@ -108,64 +113,76 @@
     'Public service', 'Transport', 'Science & research', 'Home Team',
   ];
 
-  // Copywriting doc, WHY VISIT — verbatim, split into figure / label / detail.
+  /* The final figures, confirmed by the organisers after the event. They
+   * replace the copywriting doc's pre-event 400+ / 40+. "40" is the number of
+   * partner societies in the UKSSC network (theukssc.co.uk lists them by
+   * region), not a count of societies that attended — the copy says so. */
   const STATS = [
     {
-      figure: '400+', label: 'Attendees from across the world',
-      copy: 'To grow your network',
+      figure: '300+', label: 'Attendees on the night',
+      copy: 'Thank you for coming along and bringing the energy',
     },
     {
-      figure: '20+', label: 'Prestigious partners',
-      copy: 'Offering exclusive opportunities',
-      link: { href: '#partners', text: 'See every partner' },
+      figure: '20+', label: 'Partner organisations',
+      copy: 'From across the private and public sectors',
+      link: { href: '#partners', text: 'Thank you, partners' },
     },
     {
-      figure: '40+', label: 'Partner societies',
-      copy: 'Dedicated to connecting overseas Singaporean talent',
-      // theukssc.co.uk lists them by region; roughly 40, which is where the
-      // figure in the copy comes from.
+      figure: '40', label: 'Partner societies',
+      copy: 'In the UKSSC network, dedicated to connecting overseas Singaporean talent',
       link: { href: UKSSC.societies, text: 'Browse the society network ↗', ext: true },
     },
   ];
 
-  // Concrete outcomes. "Unlock career opportunities" promised nothing.
+  // What the evening offered. Gerunds rather than past-tense claims, because
+  // they describe what BlastOFF! was for, not what every attendee did.
   const DOINGS = [
-    'Speak directly with recruiters and hiring teams',
-    'Discover internships and graduate programmes',
-    'Learn which industries and roles suit your experience',
-    'Get practical advice about returning to Singapore',
-    'Meet other Singaporean students studying around the world',
+    'Speaking directly with recruiters and hiring teams',
+    'Discovering internships and graduate programmes',
+    'Learning which industries and roles suit your experience',
+    'Getting practical advice about returning to Singapore',
+    'Meeting other Singaporean students studying around the world',
   ];
 
+  // The published running order, in the past tense. Times are as scheduled.
   const EVENT_FLOW = [
-    { time: '4:00 pm', title: 'Career Fair Opens', body: 'Doors open for registration, networking and employer booths.' },
-    { time: '4:45 pm', title: 'GOH Segment', body: 'Hear from Mr Jeffrey Siow, Minister for Transport and Second Minister for Finance.' },
-    { time: '5:30 pm', title: 'Food, Drinks and Networking', body: 'Refuel after the GOH segment and keep the conversations going.' },
-    { time: '6:00–9:00 pm', title: 'Career Fair Resumes', body: 'Meet participating organisations, explore pathways and connect with Singaporean talent.' },
-    { time: '9:00 pm', title: 'End of Event', body: 'Thank you for joining BlastOff! 2026.' },
+    { time: '4:00 pm', title: 'Career Fair Opened', body: 'Doors opened for registration, networking and employer booths.' },
+    { time: '4:45 pm', title: 'GOH Segment', body: 'We heard from Mr Jeffrey Siow, Minister for Transport and Second Minister for Finance.' },
+    { time: '5:30 pm', title: 'Food, Drinks and Networking', body: 'Attendees refuelled after the GOH segment and kept the conversations going.' },
+    { time: '6:00–9:00 pm', title: 'Career Fair Resumed', body: 'More time with participating organisations, exploring pathways and connecting with Singaporean talent.' },
+    { time: '9:00 pm', title: 'End of Event', body: 'Thank you for joining BlastOFF! 2026.' },
   ];
 
+  /* The event framing is past tense; the two biography paragraphs stay in the
+   * present because they describe the offices Mr Siow still holds. */
   const GOH = {
     name: 'Mr Jeffrey Siow',
     role: 'Minister for Transport and Second Minister for Finance',
-    intro: 'We are honoured to welcome Mr Jeffrey Siow as our Guest-of-Honour for BlastOff! 2026.',
+    intro: 'We were honoured to welcome Mr Jeffrey Siow as our Guest-of-Honour for BlastOFF! 2026.',
     paragraphs: [
       'Mr Siow oversees Singapore’s air, land and sea transport, and helps shape the country’s fiscal and economic strategy.',
       'Before taking office, Mr Siow was Second Permanent Secretary at both the Ministry of Manpower and the Ministry of Trade and Industry, where he led national efforts to grow Singapore’s economy, and to develop a productive workforce and progressive workplaces to benefit Singaporeans.',
     ],
+    thanks: 'Thank you, Mr Siow, for speaking at BlastOFF! 2026 and for taking ' +
+            'the time to meet our students and partners on the fair floor.',
   };
 
-  // Copywriting doc, ABOUT — the supplied paragraph, broken for reading.
-  const ABOUT = [
-    'Join us for BlastOff! 2026, the premier career fair connecting Singaporean ' +
-    'talent worldwide with top careers in Singapore.',
-    'This year’s BlastOff! will be happening on Friday, 14 August 2026 at the ' +
-    'Suntec Convention Centre. Explore global pathways and ' +
-    'connect with over 400 attendees across the UK, US, EU and Singapore.',
-    'This is your opportunity to meet representatives from 20+ participating ' +
-    'organisations across the private and public sectors and take your ' +
-            'career aspirations to new horizons!',
-  ];
+  /* How it went. Each claim is backed by the event photography (the Guest-of-
+   * Honour at the lectern and meeting booths, the full room, the networking
+   * tables) or by the confirmed figures in STATS. Nothing here is invented. */
+  const RECAP = {
+    lede: 'On Friday, 14 August 2026, BlastOFF! 2026 brought Singaporean talent ' +
+          'together with top employers at Suntec Convention Centre.',
+    paragraphs: [
+      'More than 300 attendees joined us on Level 3, Summit 1 to meet our 20+ ' +
+      'partners, from banks and consultancies to energy, technology and ' +
+      'Singapore’s public service.',
+      'Our Guest-of-Honour, Mr Jeffrey Siow, spoke to a packed room and spent ' +
+      'time meeting students and partners across the fair floor.',
+      'Then came food, drinks and plenty more conversations, at the booths and ' +
+      'around the tables.',
+    ],
+  };
 
   // Copywriting doc, LEGACY — both headed passages, verbatim.
   const LEGACY = [
@@ -182,42 +199,63 @@
     {
       head: 'Sparking Inspiration and Passion',
       body: 'Since 2021, the UKSSC has held the annual “Through the Generations” ' +
-            'career fair (renamed “BlastOff!” as of 2024) to connect Singaporean ' +
-            'students and alumni generations. BlastOff! has helped countless ' +
+            'career fair (renamed “BlastOFF!” as of 2024) to connect Singaporean ' +
+            'students and alumni generations. BlastOFF! has helped countless ' +
             'students find meaningful careers and supported partner organisations’ ' +
             'outreach efforts since.',
     },
   ];
 
-  const TRAVEL = {
-    lines: ['Promenade', 'Esplanade', 'City Hall'],
-    mapUrl: 'https://maps.google.com/?q=Suntec+Singapore+Convention+%26+Exhibition+Centre',
-  };
-
-  // Event photography supplied in "Photos to Use", resized into ../assets/photos.
-  // `alt` describes the picture; `caption` is the line printed under the frame.
-  // Neither claims a year or a venue, because the supplied files carry no
-  // shoot date and these were plainly not taken at Suntec.
+  /* The 2026 event photography ("Media to Use/BlastOff! 2026": Committee, GOH,
+   * Misc, Students), resized into ../assets/photos as recap-*-1600/-900.jpg.
+   * `alt` describes the picture; `caption` is the line printed under the frame.
+   * `pos` is the object-position for the crop: a narrow 'sm' frame shows only
+   * the middle half of a 3:2 photo, so it is aimed at the subject. */
   const GALLERY = [
     {
-      size: 'sm', slug: 'arrival-queue',
-      alt: 'Attendees queueing behind rope barriers at the registration desk',
-      caption: 'Registration on arrival',
+      size: 'sm', slug: 'recap-setup', pos: '42% 50%',
+      alt: 'Members of the team fitting a BlastOFF! banner onto the backdrop frame in a still-empty hall',
+      caption: 'Putting the backdrop up before the doors opened',
     },
     {
-      size: 'lg', slug: 'fair-floor',
-      alt: 'A crowded exhibition hall of students moving between employer booths',
-      caption: 'The fair floor, mid-afternoon',
+      size: 'lg', slug: 'recap-fair-floor',
+      alt: 'A crowded fair floor of students and recruiters talking between partner booths, with drinks in hand',
+      caption: 'The fair floor at Level 3, Summit 1',
     },
     {
-      size: 'sm', slug: 'booth-conversation',
-      alt: 'Students handing brochures across a booth table to a recruiter',
-      caption: 'Talking to recruiters at a partner booth',
+      size: 'sm', slug: 'recap-stickers', pos: '62% 50%',
+      alt: 'A sheet of BlastOFF! stickers resting on a copy of the UKSSC Pre-Departure Booklet',
+      caption: 'BlastOFF! stickers and the UKSSC Pre-Departure Booklet',
     },
     {
-      size: 'lg', slug: 'talk-audience',
-      alt: 'Rows of seated students listening to a talk',
-      caption: 'A house full!',
+      size: 'lg', slug: 'recap-goh-handshake',
+      alt: 'Mr Jeffrey Siow shaking hands with a student across a booth table',
+      caption: 'Our Guest-of-Honour meeting students at the booths',
+    },
+    {
+      size: 'lg', slug: 'recap-booth-chat',
+      alt: 'A student in conversation with a recruiter across a partner booth table, with the busy hall behind them',
+      caption: 'One of many conversations at the partner booths',
+    },
+    {
+      size: 'lg', slug: 'recap-goh-selfie',
+      alt: 'A group of smiling students in lanyards taking a selfie with Mr Jeffrey Siow',
+      caption: 'Selfie time with Mr Siow',
+    },
+    {
+      size: 'lg', slug: 'recap-pwc-booth',
+      alt: 'Four members of the PwC team in orange T-shirts standing at their booth',
+      caption: 'The PwC team at their booth',
+    },
+    {
+      size: 'lg', slug: 'recap-networking',
+      alt: 'Attendees chatting around a high cocktail table with drinks',
+      caption: 'Food, drinks and networking',
+    },
+    {
+      size: 'lg', slug: 'recap-team',
+      alt: 'The BlastOFF! 2026 team, in lanyards, posing in front of the BlastOFF! backdrop',
+      caption: 'The team behind BlastOFF! 2026',
     },
   ];
 
@@ -386,42 +424,6 @@
     },
   ];
 
-  // Eligibility first — it is the question that decides whether to register.
-  const FAQS = [
-    {
-      q: 'I’m a ______, can I still attend the event?',
-      answers: [
-        {
-          head: 'University Student',
-          body: 'Yes! We welcome all students from all nationalities and universities!',
-        },
-        {
-          head: 'Recent Graduate',
-          body: 'Of course! Whether you are after an internship, a graduate role, or simply want to understand the Singapore market, all are welcome.',
-        },
-      ],
-    },
-    {
-      q: 'Do I need to register in advance, or can I walk in on the day?',
-      a: 'We do allow for walk-in registration, but capacity of the venue is limited. Reserve ahead on Eventbrite to ensure you get a spot!',
-    },
-    {
-      q: 'What should I bring on the day?',
-      a: 'Printed copies of your CV and something to take notes with. Smart casual ' +
-         'dress is right. Recruiters are there to talk, so come with questions ready ' +
-         'for the organisations you most want to meet.',
-    },
-    {
-      q: 'How do I get to Suntec Convention Centre?',
-      a: 'Suntec Convention Centre is a short covered walk from Promenade, Esplanade and ' +
-         'City Hall MRT stations. The fair is on Level 3, Summit 1.',
-    },
-    {
-      q: 'Will there be food and drinks provided?',
-      a: 'There will be food and drinks provided after the GOH segment ends at around 5.30 pm. Come early to avoid missing out!',
-    },
-  ];
-
   /* Brand deck p10–p11: League Spartan is the primary typeface, Open Sauce the
    * secondary. Open Sauce ships with the repo as a local woff; League Spartan
    * comes from Google Fonts, which is where the deck's own specimen is set. */
@@ -468,12 +470,22 @@
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: EVENT.name,
-      description: EVENT.proposition + '. ' + EVENT.pitch,
+      description: EVENT.proposition + '. Held on ' + EVENT.dateLabel + ' at ' +
+        EVENT.venue + ', with 300+ attendees and 20+ partners.',
+      // The real dates stay: a past event is still an Event, and the end date
+      // is what tells a search engine it is over. schema.org has no
+      // "completed" status — EventScheduled means it went ahead as planned
+      // (not cancelled, postponed or moved). There are no `offers` any more:
+      // nothing is on sale for an event that has already happened.
       startDate: EVENT.startISO,
       endDate: EVENT.endISO,
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      image: [new URL('./assets/og-blastoff-2026-v2.png', SCRIPT_BASE).href],
+      isAccessibleForFree: true,
+      image: [
+        new URL('./assets/og-blastoff-2026-v3.png', SCRIPT_BASE).href,
+        new URL('./assets/photos/recap-full-house-1600.jpg', SCRIPT_BASE).href,
+      ],
       location: {
         '@type': 'Place',
         name: EVENT.venue,
@@ -493,14 +505,6 @@
         // sameAs is how a search engine ties this event to the council's
         // existing profiles instead of treating it as an unknown organiser.
         sameAs: [UKSSC.instagram, UKSSC.linkedin, UKSSC.facebook, UKSSC.telegram],
-      },
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'SGD',
-        availability: 'https://schema.org/InStock',
-        url: CONFIG.ticketsUrl,
-        validFrom: '2026-01-01T00:00:00+08:00',
       },
     };
     const s = document.createElement('script');
@@ -572,8 +576,14 @@
   /* ---- nav ---- */
   .nav{position:sticky;top:0;z-index:35;display:flex;align-items:center;
     justify-content:space-between;gap:20px;padding:14px var(--pad);
+    border-bottom:1px solid var(--hair-soft);font-family:var(--ui);}
+  /* The frosted ground lives on a pseudo-element, NOT on .nav itself. A
+     backdrop-filter makes its element the containing block for position:fixed
+     descendants, so with it on .nav the phone drawer (.nav-list, fixed to the
+     viewport) was trapped inside the 72px bar and showed two links at a time. */
+  .nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:linear-gradient(180deg,rgba(20,20,20,.94),rgba(20,20,20,.6));
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--hair-soft);font-family:var(--ui);}
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}
   .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;
     font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--bright);
     min-height:44px;}
@@ -705,18 +715,6 @@
   .substrip{text-align:center;padding-block:clamp(4px,1vw,10px) clamp(2px,.6vw,6px);}
   .micro{margin:clamp(12px,1.6vw,18px) 0 0;font-family:var(--ui);font-size:15px;
     letter-spacing:.02em;color:var(--meta);}
-
-  /* Countdown demoted to one quiet line — it was co-dominating the fold. */
-  .count{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;
-    gap:0 clamp(10px,1.4vw,18px);margin:0;
-    font-variant-numeric:tabular-nums;font-family:var(--display);}
-  .count .u{display:inline-flex;align-items:baseline;gap:6px;}
-  .count b{font-size:clamp(18px,1.9vw,22px);font-weight:700;letter-spacing:-.01em;
-    color:var(--bright);}
-  .count i{font-style:normal;font-family:var(--ui);font-size:15px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--meta);}
-  .count .dot{color:rgba(255,245,233,.24);}
-  .count .msg{font-size:clamp(16px,1.7vw,20px);color:var(--lime);font-weight:700;}
 
   /* ---- kinetic strip: industries, so it earns its space ---- */
   .ticker{margin-top:clamp(28px,4.2vw,54px);border-block:1px solid var(--hair);
@@ -920,6 +918,13 @@
   .logo .nm{display:grid;place-items:center;height:56px;max-width:230px;text-align:center;
     font-family:var(--ui);font-weight:500;font-size:15px;color:var(--ink);}
   .logo.gold img{max-width:380px;}
+  /* The equal-ink sizer can make a gold mark wider than a phone's column
+     (JPMorgan Chase came out at 375px in a 350px column and was clipped).
+     Cap the static marks to the column; object-fit:contain scales the artwork
+     down whole, so it is never cropped or distorted. */
+  .tier-static .logo{max-width:100%;}
+  .tier-static .logo img{max-width:min(300px,100%);}
+  .tier-static .logo.gold img{max-width:min(380px,100%);}
 
   /* ---- partner profiles + faqs share one accordion ---- */
   .faq{border-top:1px solid var(--hair);}
@@ -1025,7 +1030,8 @@
     .nav-list .drawer-cta{display:none;}
   }
   @media (max-width:760px){
-    .nav-toggle{display:block;}
+    /* Above the drawer (z-index 36), so the close button stays tappable. */
+    .nav-toggle{display:block;position:relative;z-index:37;}
     .nav-cta-desktop{display:none;}
     /* A slide-out drawer, so opening the menu no longer shoves the hero down
        the page and leaves a block of empty black behind it. */
@@ -1042,6 +1048,12 @@
       border-bottom:1px solid var(--hair-soft);}
     .nav-list .drawer-cta{display:block;margin-top:24px;}
     .nav-list .drawer-cta .btn{width:100%;}
+    /* The drawer's link rules (cream, uppercase, a rule underneath, lime on
+       hover) also matched the button, leaving cream text on Electric Lime.
+       Restore the button's own Black-on-Lime pairing. */
+    .nav-list .drawer-cta .btn,
+    .nav-list .drawer-cta .btn:hover{color:var(--ink);text-transform:none;
+      font-size:15px;border-bottom:0;justify-content:center;}
     .fig{grid-template-columns:minmax(0,1fr);}
     .dock p{display:none;}
   }
@@ -1200,18 +1212,18 @@
   }
 
   // Supplied at 1600 and 900 wide, both 3:2. The intrinsic attributes are the
-  // 1600 file's, which is what the browser needs to reserve the box.
-  function photo(slug, alt, sizes, cls) {
+  // 1600 file's, which is what the browser needs to reserve the box. `pos` is
+  // an optional object-position, for frames that crop the photo.
+  function photo(slug, alt, sizes, cls, pos) {
     const base = CONFIG.photoBase + slug;
     return '<img' + (cls ? ' class="' + cls + '"' : '') +
+      (pos ? ' style="object-position:' + esc(pos) + '"' : '') +
       ' src="' + esc(base + '-1600.jpg') + '"' +
       ' srcset="' + esc(base + '-900.jpg') + ' 900w, ' + esc(base + '-1600.jpg') + ' 1600w"' +
       ' sizes="' + esc(sizes) + '"' +
       ' alt="' + esc(alt) + '" width="1600" height="1067" loading="lazy" decoding="async">';
   }
 
-  const CAL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
-    '<rect x="3" y="5" width="18" height="16"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>';
   // Three closed nodes and two connectors. The previous version drew the nodes
   // as open arcs, which rendered as three unreadable hooks at 17px.
   const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
@@ -1222,28 +1234,26 @@
 
   function template() {
     const navItems = [
-      ['About', '#about'],
-      ['Why visit', '#why'],
+      ['How it went', '#recap'],
+      ['The night', '#night'],
       ['GOH', '#goh'],
-      ['Event flow', '#flow'],
+      ['Programme', '#flow'],
+      ['Gallery', '#gallery'],
       ['Partners', '#partners'],
       ['Legacy', '#legacy'],
-      ['Getting there', '#getting-there'],
-      ['FAQs', '#faqs'],
     ].map(([l, h]) => '<li><a href="' + h + '">' + l + '</a></li>').join('');
 
-    // One label everywhere. Four variants across nav, hero, closing and dock
-    // read as four different offers rather than one repeated call to action.
-    const TICKET_LABEL = 'Reserve your free ticket';
-    const ticketBtn = (cls) =>
-      '<a class="btn ' + cls + '" href="' + esc(CONFIG.ticketsUrl) + '" ' +
-      'target="_blank" rel="noopener">' + TICKET_LABEL + '</a>';
+    // The ticket button's replacement, with the same rule: one label
+    // everywhere (nav, closing, dock), so it reads as one call to action.
+    const FOLLOW_LABEL = 'Follow @theukssc';
+    const followBtn = (cls) =>
+      '<a class="btn ' + cls + '" href="' + esc(UKSSC.instagram) + '" ' +
+      'target="_blank" rel="noopener">' + FOLLOW_LABEL + '</a>';
 
     const factsLine =
       '<p class="facts-line">' +
         '<span>' + esc(EVENT.dateShort) + '</span><i>·</i>' +
-        '<span>' + esc(EVENT.venueShort) + '</span><i>·</i>' +
-        '<span>Free admission</span>' +
+        '<span>' + esc(EVENT.venueShort) + '</span>' +
       '</p>';
 
     const tickerSet = INDUSTRIES.map((t) => '<span>' + esc(t) + '</span>').join('');
@@ -1273,8 +1283,8 @@
     const shots = GALLERY.map((g, i) =>
       '<figure class="shot ' + g.size + '">' +
         '<div class="frame">' +
-          '<span class="num">0' + (i + 1) + '</span>' +
-          photo(g.slug, g.alt, '(max-width:760px) 90vw, 600px') +
+          '<span class="num">' + String(i + 1).padStart(2, '0') + '</span>' +
+          photo(g.slug, g.alt, '(max-width:760px) 90vw, 600px', '', g.pos) +
         '</div>' +
         '<figcaption>' + esc(g.caption) + '</figcaption>' +
       '</figure>').join('');
@@ -1282,7 +1292,8 @@
     const tiers = PARTNERS.map(tierBand).join('');
     const sectors = INDUSTRIES.map((s) => '<li>' + esc(s) + '</li>').join('');
 
-    // Profiles and FAQs are the same accordion, so _faqs binds both.
+    // The partner profiles accordion (it used to carry the FAQs too, hence
+    // the .faq class names and _faqs).
     const accordion = (rows, idPrefix) => rows.map((r, i) =>
       '<div class="faq" data-open="false">' +
         '<h3><button class="faq-q" type="button" aria-expanded="false" ' +
@@ -1302,15 +1313,6 @@
           ? p.paragraphs.map((paragraph) => '<p>' + esc(paragraph) + '</p>').join('')
           : null,
       })), 'p');
-    const faqs = accordion(
-      FAQS.map((f) => ({
-        head: f.q,
-        body: f.a,
-        bodyHtml: f.answers
-          ? f.answers.map((answer) => '<h4>' + esc(answer.head) + '</h4><p>' +
-              esc(answer.body) + '</p>').join('')
-          : null,
-      })), 'a');
 
     const legacy = LEGACY.map((l) =>
       '<div class="legacy-item rise"><h2>' + esc(l.head) + '</h2>' +
@@ -1335,9 +1337,9 @@
             'stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>' +
         '</button>' +
         '<ul class="nav-list" id="nav-list">' + navItems +
-          '<li class="drawer-cta">' + ticketBtn('btn-solid') + '</li>' +
+          '<li class="drawer-cta">' + followBtn('btn-solid') + '</li>' +
         '</ul>' +
-        '<span class="nav-cta-desktop">' + ticketBtn('btn-solid') + '</span>' +
+        '<span class="nav-cta-desktop">' + followBtn('btn-solid') + '</span>' +
       '</nav>' +
       '<div class="scrim" id="scrim" aria-hidden="true"></div>' +
 
@@ -1347,27 +1349,24 @@
           // AND tagline, which p3 sets as one object. Nothing else may go inside.
           '<div class="mark"><div class="mark-clear">' +
             '<div class="lockup">' +
-              '<img src="' + esc(CONFIG.heroImage) + '" alt="BlastOff! 2026" ' +
+              '<img src="' + esc(CONFIG.heroImage) + '" alt="BlastOFF! 2026" ' +
                 'width="1368" height="300" fetchpriority="high">' +
               '<p class="tagline">' + esc(EVENT.tagline) + '</p>' +
             '</div>' +
           '</div></div>' +
-          '<h1>' + esc(EVENT.proposition) + '</h1>' +
-          '<p class="pitch">' + esc(EVENT.pitch) + '</p>' +
+          // The thank-you takes the place the ticket call to action had.
+          '<h1>' + esc(EVENT.thanks) + '</h1>' +
+          '<p class="pitch">' + esc(EVENT.thanksNote) + '</p>' +
           factsLine +
           '<div class="hero-cta">' +
-            ticketBtn('btn-solid') +
-            '<a class="btn btn-outline" href="#partners">See our 20+ partners</a>' +
+            '<a class="btn btn-solid" href="#recap">See how it went</a>' +
+            '<a class="btn btn-outline" href="#partners">Our 20+ partners</a>' +
           '</div>' +
         '</header>' +
 
-        /* Countdown and credibility figures sit just below the hero. Inside it
-           they made nine stacked elements and pushed the CTA away from being
-           the last thing read. */
+        // The final figures (see STATS), in one quiet line under the hero.
         '<div class="wrap substrip">' +
-          '<div class="count" id="count" aria-label="Time until BlastOff! 2026"></div>' +
-          '<p class="micro">400+ attendees · 20+ partners · ' +
-            '40+ partner societies</p>' +
+          '<p class="micro">300+ attendees · 20+ partners · 40 societies</p>' +
         '</div>' +
 
         '<div class="ticker marquee" data-dir="1" data-speed="30" aria-hidden="true">' +
@@ -1375,32 +1374,30 @@
         '</div>' +
 
         '<div class="wrap">' +
-          '<section class="sec" id="about">' +
-            eyebrow('01', 'About') +
+          '<section class="sec" id="recap">' +
+            eyebrow('01', 'How it went') +
             '<div class="split">' +
               '<div>' +
-                '<h2>A room full of<br><em>people who hire</em></h2>' +
-                '<p class="lede rise">' + esc(ABOUT[0]) + '</p>' +
+                '<h2>How the night<br><em>went down</em></h2>' +
+                '<p class="lede rise">' + esc(RECAP.lede) + '</p>' +
               '</div>' +
               '<div class="body rise">' +
-                '<p>' + esc(ABOUT[1]) + '</p><p>' + esc(ABOUT[2]) + '</p>' +
-                '<p style="margin-top:22px">' +
-                  '<button class="lnk" id="ics" type="button">' + CAL_ICON + 'Add to calendar</button>' +
-                '</p>' +
+                RECAP.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') +
               '</div>' +
             '</div>' +
             '<figure class="plate wide rise" style="margin-top:clamp(36px,5vw,72px)">' +
-              photo('fair-floor',
-                'A crowded exhibition hall of students moving between employer booths at BlastOff!',
+              photo('recap-full-house',
+                'A packed hall at BlastOFF! 2026: rows of seated attendees facing a lectern, ' +
+                'a screen and the BlastOFF! backdrop',
                 '(max-width:900px) 92vw, 1320px') +
-              '<figcaption>Hundreds of students, dozens of organisations, one afternoon.</figcaption>' +
+              '<figcaption>A full house at Level 3, Summit 1, Suntec Convention Centre.</figcaption>' +
             '</figure>' +
           '</section>' +
 
-          '<section class="sec" id="why">' +
+          '<section class="sec" id="night">' +
             '<div class="doing">' +
-              '<div>' + eyebrow('02', 'Why visit') +
-                '<h2 style="max-width:18ch">What you can do at <em>BlastOff!</em></h2></div>' +
+              '<div>' + eyebrow('02', 'The night') +
+                '<h2 style="max-width:18ch">What BlastOFF! 2026 <em>was all about</em></h2></div>' +
               '<div class="pills" style="margin-top:clamp(34px,4.6vw,64px)">' + doings + '</div>' +
             '</div>' +
             '<div style="margin-top:clamp(56px,8vw,104px)">' + figs + '</div>' +
@@ -1410,41 +1407,42 @@
             eyebrow('03', 'Guest-of-Honour') +
             '<div class="goh-grid">' +
               '<div class="goh-copy">' +
-                '<h2>Meet our<br><em>Guest-of-Honour</em></h2>' +
+                '<h2>Our<br><em>Guest-of-Honour</em></h2>' +
                 '<p class="lede rise">' + esc(GOH.intro) + '</p>' +
                 '<p class="role">' + esc(GOH.role) + '</p>' +
                 '<div class="body rise">' +
                   GOH.paragraphs.map((p) => '<p>' + esc(p) + '</p>').join('') +
-                  '<p>We look forward to his sharing at BlastOff! 2026!</p>' +
+                  '<p>' + esc(GOH.thanks) + '</p>' +
                 '</div>' +
                 '<p class="goh-facts">' + esc(EVENT.dateLabel) + ' · ' + esc(EVENT.timeLabel) +
                   ' · ' + esc(EVENT.venueShort) + ' · ' + esc(EVENT.venueDetail) + '</p>' +
-                '<p style="margin-top:24px">' + ticketBtn('btn-solid') + '</p>' +
               '</div>' +
+              // A photograph from the night in place of the pre-event portrait.
               '<figure class="goh-visual rise">' +
-                '<img src="' + esc(CONFIG.gohImage) + '" alt="' + esc(GOH.name + ', ' + GOH.role) + '"' +
-                  ' width="1024" height="1280" loading="lazy" decoding="async">' +
-                '<figcaption>Guest-of-Honour · BlastOff! 2026</figcaption>' +
+                photo('recap-goh-podium',
+                  GOH.name + ' speaking at a lectern in front of the BlastOFF! backdrop',
+                  '(max-width:899px) 92vw, 620px', '', '52% 50%') +
+                '<figcaption>' + esc(GOH.name) + ' speaking at BlastOFF! 2026</figcaption>' +
               '</figure>' +
             '</div>' +
           '</section>' +
 
           '<section class="sec" id="flow">' +
-            eyebrow('04', 'Event flow') +
-            '<h2>Programme<br><em>Schedule</em></h2>' +
-            '<p class="flow-intro rise">A loose guide to the afternoon — come early, stay curious and leave with new connections.</p>' +
+            eyebrow('04', 'Programme') +
+            '<h2>How the evening<br><em>ran</em></h2>' +
+            '<p class="flow-intro rise">The running order on the night, from doors open to close.</p>' +
             '<div class="flow-label"><span>Time (SGT)</span><span>Programme Item</span></div>' +
             '<div class="flow-list">' + flowRows + '</div>' +
           '</section>' +
         '</div>' +
 
-        '<section class="sec" aria-labelledby="gal-h">' +
+        '<section class="sec" id="gallery" aria-labelledby="gal-h">' +
           '<div class="wrap rail-head">' +
             '<div>' + eyebrow('05', 'Gallery') +
-              '<h2 id="gal-h">See what<br>BlastOff! <em>is like</em></h2>' +
+              '<h2 id="gal-h">The night<br><em>in pictures</em></h2>' +
               '<p class="lede rise" style="max-width:40ch;font-size:clamp(17px,1.7vw,20px)">' +
-                'Hundreds of students, dozens of organisations, and one afternoon of ' +
-                'conversations that could shape what comes next.</p></div>' +
+                'From putting the backdrop up to the last conversations on the ' +
+                'fair floor.</p></div>' +
             '<div class="rail-btns">' +
               '<button class="rbtn" type="button" data-dir="-1" aria-label="Previous photos">' +
                 '<svg viewBox="0 0 30 14" fill="none" stroke="currentColor" stroke-width="1.6" ' +
@@ -1461,11 +1459,13 @@
 
         '<section class="sec" id="partners">' +
           '<div class="wrap">' + eyebrow('06', 'Partners') +
-            '<h2>Meet the organisations<br><em>looking for talent like you</em></h2></div>' +
+            '<h2>Thank you to<br><em>our partners</em></h2></div>' +
           '<div class="band">' +
             '<div class="wrap">' +
-              '<p class="band-intro">More than twenty participating organisations across ' +
-                'finance, consulting, technology, energy and Singapore’s public service.</p>' +
+              '<p class="band-intro">BlastOFF! 2026 was made possible by more than twenty ' +
+                'organisations across finance, consulting, technology, energy and ' +
+                'Singapore’s public service. Thank you for your time, your teams ' +
+                'and your support.</p>' +
               '<ul class="sectors">' + sectors + '</ul>' +
             '</div>' +
             tiers +
@@ -1483,49 +1483,25 @@
               '<div>' + legacy + '</div>' +
               '<figure class="plate tall rise">' +
                 photo('legacy-banner',
-                  'A roll-up banner carrying the UKSSC crest and the BlastOff! logo used at an earlier edition',
+                  'A roll-up banner carrying the UKSSC crest and the BlastOFF! logo used at an earlier edition',
                   '(max-width:900px) 92vw, 560px') +
-                '<figcaption>From the 2025 edition of BlastOff!</figcaption>' +
+                '<figcaption>From the 2025 edition of BlastOFF!</figcaption>' +
               '</figure>' +
             '</div>' +
           '</section>' +
 
-          '<section class="sec" id="getting-there">' +
-            eyebrow('08', 'Getting there') +
-            '<div class="split">' +
-              '<div>' +
-                '<h2 style="font-size:clamp(28px,4.2vw,54px);color:var(--lime)">' +
-                  'Suntec Convention Centre</h2>' +
-                '<div class="body" style="margin-top:20px">' +
-                  '<p>Convention &amp; Exhibition Centre<br>' + esc(EVENT.venueDetail) +
-                  '<br>1 Raffles Boulevard</p>' +
-                  '<p>' + esc(EVENT.dateLabel) + '<br>' + esc(EVENT.timeLabel) + '</p></div>' +
-              '</div>' +
-              '<div class="body rise">' +
-                '<p>A short covered walk from three MRT stations: ' +
-                  TRAVEL.lines.map(esc).join(', ') + '.</p>' +
-                '<p><a class="lnk" href="' + esc(TRAVEL.mapUrl) + '" target="_blank" ' +
-                  'rel="noopener">Open in Maps ↗</a></p>' +
-              '</div>' +
-            '</div>' +
-          '</section>' +
-
-          '<section class="sec" id="faqs">' +
-            eyebrow('09', 'Questions') +
-            '<h2 style="margin-bottom:clamp(26px,3.4vw,46px)">FAQs</h2>' + faqs +
-          '</section>' +
-
           '<section class="close" aria-labelledby="close-h">' +
-            '<h2 id="close-h">Take your career aspirations<br><em>to new horizons</em></h2>' +
-            '<p>Meet employers, explore global pathways and reconnect with Singapore’s ' +
-              'professional community — all in one afternoon.</p>' +
+            '<h2 id="close-h">Thank you, and<br><em>to new horizons!</em></h2>' +
+            '<p>To our attendees, partners, partner societies, volunteers and ' +
+              'committee: thank you for making BlastOFF! 2026 what it was. Follow ' +
+              'the UKSSC to hear what comes next.</p>' +
             factsLine +
             '<div class="hero-cta">' +
-              ticketBtn('btn-solid') +
+              followBtn('btn-solid') +
               '<button class="btn btn-outline" id="share" type="button">' +
                 SHARE_ICON + '<span>Share</span></button>' +
             '</div>' +
-            '<p class="contact">Questions? Email ' +
+            '<p class="contact">Questions or feedback? Email ' +
               '<a href="mailto:' + esc(CONFIG.contactEmail) + '">' +
               esc(CONFIG.contactEmail) + '</a></p>' +
           '</section>' +
@@ -1542,11 +1518,9 @@
         '</div>' +
         '<div class="foot-cols">' +
           '<div><h3>Event</h3><ul>' +
-            '<li><a href="' + esc(CONFIG.ticketsUrl) + '" target="_blank" rel="noopener">' +
-              TICKET_LABEL + '</a></li>' +
+            '<li><a href="#recap">How it went</a></li>' +
+            '<li><a href="#gallery">Gallery</a></li>' +
             '<li><a href="#partners">Partners</a></li>' +
-            '<li><a href="#faqs">FAQs</a></li>' +
-            '<li><a href="' + esc(TRAVEL.mapUrl) + '" target="_blank" rel="noopener">Getting there</a></li>' +
           '</ul></div>' +
           // Real destinations on theukssc.co.uk, not the "#" stubs this column
           // used to carry.
@@ -1571,11 +1545,11 @@
     '</div>' +
 
     '<div class="dock" id="dock">' +
-      '<p><b>' + esc(EVENT.dateLabel) + '</b> · ' + esc(EVENT.timeLabel) + ' · ' +
-        esc(EVENT.venueShort) + ' · free</p>' +
+      '<p><b>Thank you for joining us</b> · ' + esc(EVENT.dateLabel) + ' · ' +
+        esc(EVENT.venueShort) + '</p>' +
       '<span class="grp">' +
         '<button class="top" id="to-top" type="button" aria-label="Back to top">↑</button>' +
-        ticketBtn('btn-solid') +
+        followBtn('btn-solid') +
       '</span>' +
     '</div>';
   }
@@ -1605,8 +1579,6 @@
       this._marquees(root);
       this._faqs(root);
       this._fitPills(root);
-      this._countdown(root);
-      this._calendar(root);
       this._share(root);
       this._dock(root);
       this._reveal(root);
@@ -1615,7 +1587,6 @@
     disconnectedCallback() {
       (this._loops || []).forEach((l) => l.stop());
       this._loops = [];
-      if (this._tick) clearInterval(this._tick);
       if (this._progStop) this._progStop();
       if (this._revealGuard) clearTimeout(this._revealGuard);
       if (this._pillFit) this._pillFit();
@@ -1692,7 +1663,7 @@
           if (active) active.setAttribute('aria-current', 'true');
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
-      ['about', 'why', 'goh', 'flow', 'partners', 'legacy', 'getting-there', 'faqs'].forEach((id) => {
+      ['recap', 'night', 'goh', 'flow', 'gallery', 'partners', 'legacy'].forEach((id) => {
         const el = root.getElementById(id);
         if (el) io.observe(el);
       });
@@ -1823,72 +1794,15 @@
       });
     }
 
-    _countdown(root) {
-      const list = root.getElementById('count');
-      const start = new Date(EVENT.startISO).getTime();
-      const end = new Date(EVENT.endISO).getTime();
-      const units = [['days', 86400000], ['hrs', 3600000], ['mins', 60000], ['secs', 1000]];
-
-      const render = () => {
-        const now = Date.now();
-        if (now >= end) {
-          list.innerHTML = '<span class="msg">Thanks for joining us</span>';
-          clearInterval(this._tick);
-          return;
-        }
-        if (now >= start) {
-          list.innerHTML = '<span class="msg">Happening now — Suntec Convention Centre, Level 3 Summit 1</span>';
-          return;
-        }
-        let left = start - now;
-        list.innerHTML = units.map(([label, ms], i) => {
-          const v = Math.floor(left / ms);
-          left -= v * ms;
-          return (i ? '<span class="dot">·</span>' : '') +
-            '<span class="u"><b>' + v + '</b><i>' + label + '</i></span>';
-        }).join('');
-      };
-
-      render();
-      this._tick = setInterval(render, 1000);
-    }
-
-    _calendar(root) {
-      const btn = root.getElementById('ics');
-      if (!btn) return;
-      const stamp = (iso) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-      btn.addEventListener('click', () => {
-        const ics = [
-          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UKSSC//Blastoff 2026//EN',
-          'BEGIN:VEVENT',
-          'UID:blastoff-2026@theukssc.co.uk',
-          'DTSTAMP:' + stamp(new Date().toISOString()),
-          'DTSTART:' + stamp(EVENT.startISO),
-          'DTEND:' + stamp(EVENT.endISO),
-          'SUMMARY:' + EVENT.name + ' — UKSSC careers fair',
-          'DESCRIPTION:Free admission. Tickets: ' + CONFIG.ticketsUrl,
-          'LOCATION:' + EVENT.venue + ', ' + EVENT.venueDetail,
-          'URL:' + CONFIG.pageUrl,
-          'END:VEVENT', 'END:VCALENDAR',
-        ].join('\r\n');
-        const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'blastoff-2026.ics';
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      });
-    }
-
     _share(root) {
       const btn = root.getElementById('share');
       if (!btn) return;
       const label = btn.querySelector('span');
       btn.addEventListener('click', async () => {
         const data = {
-          title: EVENT.name,
-          text: EVENT.proposition + ' — ' + EVENT.dateLabel + ', ' + EVENT.timeLabel +
-                ' at Suntec Convention Centre. Free admission.',
+          title: EVENT.name + ' — thank you!',
+          text: 'How ' + EVENT.name + ' went: 300+ attendees and 20+ partners at ' +
+                EVENT.venue + ' on ' + EVENT.dateLabel + '.',
           url: CONFIG.pageUrl,
         };
         if (navigator.share) {
